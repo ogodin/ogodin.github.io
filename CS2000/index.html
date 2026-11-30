@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Découpez un PDF d’évaluation en copies individuelles directement dans votre navigateur.">
+  <title>CopySplitter2000</title>
+  <script src="./file-drop.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./vendor/pdf-lib.min.js"></script>
+  <script defer src="./vendor/fflate.min.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap brand"><span class="brandmark" aria-hidden="true"></span>Olivier Godin, vibe master présente...</div></header>
+<main class="wrap">
+  <h1>CopySplitter2000</h1>
+  <p class="intro">... parce que vous n'êtes pas des animaux!</p>
+  <noscript>Activez JavaScript pour traiter les PDF sur votre appareil.</noscript>
+  <div class="workspace">
+    <aside>
+      <section class="card settings">
+        <h2>Document source</h2>
+        <label class="picker" id="picker"><input type="file" id="file" accept=".pdf,application/pdf"><span id="pick-label">Ouvrir un PDF…</span></label>
+        <p id="filename" class="file-info">Vous pouvez aussi déposer le fichier PDF sur cette page.</p>
+        <hr>
+        <h2>Découpage</h2>
+        <label for="per-copy">Pages par copie</label>
+        <input id="per-copy" type="number" min="1" max="999999" step="1" value="1" required>
+        <label class="check"><input id="rotate" type="checkbox"> Rotation de 180°</label>
+        <details><summary>Liste des noms <small>(facultatif)</small></summary>
+          <label class="hint" for="roster">Collez un nom par ligne, puis associez chaque nom à la copie affichée.</label>
+          <textarea id="roster" rows="4" placeholder="Un nom par ligne"></textarea>
+        </details>
+      </section>
+      <section class="card download">
+        <h2>Téléchargements</h2>
+        <p class="hint" id="summary">Ouvrez un document pour créer les copies.</p>
+        <button class="primary" id="zip" disabled>Télécharger toutes les copies (.zip)</button>
+        <button id="single" disabled>Télécharger cette copie (.pdf)</button>
+      </section>
+    </aside>
+    <section class="card preview" id="preview" aria-label="Aperçu et attribution des copies">
+      <div class="preview-head"><h2>Aperçu des copies</h2><span id="count"></span></div>
+      <div id="empty" class="empty">
+        <div class="paper-icon" aria-hidden="true"><i></i></div>
+        <strong>Déposez votre PDF ici</strong>
+        <p>Les copies et les noms restent sur cet appareil.</p>
+      </div>
+      <div id="loaded" hidden>
+        <div class="assignment">
+          <div><label for="copy">Copie à afficher</label><select id="copy"></select></div>
+          <div><label for="name">Nom de la copie <small>(facultatif)</small></label><input type="text" id="name" list="names" maxlength="160" placeholder="Choisir ou saisir un nom" autocomplete="off"><datalist id="names"></datalist></div>
+        </div>
+        <div class="sheet" id="sheet"><canvas id="page" aria-label="Page du PDF"></canvas><p id="render-error" hidden></p></div>
+        <nav aria-label="Navigation dans le PDF">
+          <button id="prev" aria-label="Page précédente">←</button>
+          <span id="page-number"></span>
+          <button id="next" aria-label="Page suivante">→</button>
+        </nav>
+      </div>
+    </section>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</main>
+</body></html>

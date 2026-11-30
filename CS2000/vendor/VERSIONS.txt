@@ -1,0 +1,6 @@
+Bibliothèques distribuées avec la page, issues des paquets npm officiels.
+
+pdf-lib 1.17.1 : dist/pdf-lib.min.js (licence MIT)
+fflate 0.8.2 : umd/index.js (licence MIT)
+pdfjs-dist 4.10.38 : legacy/build/pdf.min.mjs et pdf.worker.min.mjs (licence Apache 2.0)
+Les licences des tables de caractères et des polices PDF.js figurent dans cmaps/ et standard_fonts/.
